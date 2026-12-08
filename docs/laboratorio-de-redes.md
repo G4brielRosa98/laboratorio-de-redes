@@ -41,7 +41,7 @@ Inclua um roteador quando ele for escolhido como equipamento de acesso, quando h
 
 ## Progresso
 
-- [ ] E0 — Abrir o projeto e rodar a primeira página
+- [x] E0 — Abrir o projeto e rodar a primeira página
 - [ ] E1 — Montar o formulário e a área de resultados
 - [ ] E2 — Estilizar a página para desktop e celular
 - [ ] E3 — Ler e validar o formulário com JavaScript
@@ -145,3 +145,4 @@ Ao concluir uma etapa, o agente marca o item em **Progresso** e acrescenta uma l
 
 | Etapa | Data | Arquivos e evidência | Pendência, se houver |
 | --- | --- | --- | --- |
+| E0 | 2026-12-08 | `index.html`, `styles.css`, `app.js` criados na raiz. Revisão do código: `<link href="styles.css">` e `<script src="app.js" defer>` apontam para arquivos existentes; `meta charset` e `viewport` presentes. Teste manual relatado pelo usuário: `h1` aparece em vermelho, o `console.log` aparece no Console sem erros e a mudança no texto do `h1` aparece após recarregar. | — |
