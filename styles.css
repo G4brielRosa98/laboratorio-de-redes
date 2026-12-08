@@ -79,3 +79,17 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+/* ===== Área de mensagens de erro (agente, E3) ===== */
+.mensagens {
+    margin: 0 0 1rem;
+    padding: 0.5rem 1rem;
+    color: #8a1c1c;
+    background: #fdecec;
+    border: 1px solid #d9534f;
+    border-radius: 4px;
+}
+
+.mensagens ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}

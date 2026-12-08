@@ -13,7 +13,7 @@
     <h1>Laboratório de redes do Gabriel</h1>
 
     <main class="layout">
-        <form id="form-rede">
+        <form id="form-rede" novalidate>
 
             <fieldset>
                 <legend>Ambiente</legend>
@@ -61,6 +61,8 @@
             <label for="bloco">Bloco IPv4</label>
             <input type="text" id="bloco" name="bloco" placeholder="192.168.10.0/24">
 
+            <div id="mensagens" class="mensagens" role="alert" hidden></div>
+
             <button type="submit">Gerar topologia</button>
 
 
@@ -70,6 +72,12 @@
         <section id="resultados" class="resultados" aria-labelledby="titulo-resultados">
             <h2 id="titulo-resultados">Resultado</h2>
 
+            <section id="secao-resumo" aria-labelledby="titulo-resumo">
+                <h3 id="titulo-resumo">Resumo do cenário</h3>
+                <div id="resumo">
+                    <p>Nenhum cenário gerado ainda.</p>
+                </div>
+            </section>
             <section id="secao-topologia" aria-labelledby="titulo-topologia">
                 <h3 id="titulo-topologia">Topologia</h3>
                 <div id="diagrama">
