@@ -42,7 +42,7 @@ Inclua um roteador quando ele for escolhido como equipamento de acesso, quando h
 ## Progresso
 
 - [x] E0 — Abrir o projeto e rodar a primeira página
-- [ ] E1 — Montar o formulário e a área de resultados
+- [x] E1 — Montar o formulário e a área de resultados
 - [ ] E2 — Estilizar a página para desktop e celular
 - [ ] E3 — Ler e validar o formulário com JavaScript
 - [ ] E4 — Endereçar computadores em uma rede fixa
@@ -146,3 +146,4 @@ Ao concluir uma etapa, o agente marca o item em **Progresso** e acrescenta uma l
 | Etapa | Data | Arquivos e evidência | Pendência, se houver |
 | --- | --- | --- | --- |
 | E0 | 2026-12-08 | `index.html`, `styles.css`, `app.js` criados na raiz. Revisão do código: `<link href="styles.css">` e `<script src="app.js" defer>` apontam para arquivos existentes; `meta charset` e `viewport` presentes. Teste manual relatado pelo usuário: `h1` aparece em vermelho, o `console.log` aparece no Console sem erros e a mudança no texto do `h1` aparece após recarregar. | — |
+| E1 | 2026-12-08 | `index.html`: `form#form-rede` com fieldsets/legends para ambiente, organização, comunicação e equipamento (rádios com `name` comum e opção `checked`), fieldset Rede (`nome-rede`, `computadores` com `min=1 max=128`), campo `bloco` e botão submit "Gerar topologia" dentro do form. Área `#resultados` com seções Topologia, Endereços IPv4 e Teste de conexão (feita pelo agente). Revisão: todo `label for` aponta para um `id` existente, sem ids repetidos. Teste manual relatado pelo usuário: navegação por Tab, setas trocam a opção e só uma fica marcada por grupo; o botão envia o formulário (recarga esperada até a E3). | Sugestões opcionais: acento em "Organização" na legend; indentação do bloco IPv4/botão. |

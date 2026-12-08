@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +8,86 @@
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
 </head>
+
 <body>
     <h1>Laboratório de redes do Gabriel</h1>
+
+    <main class="layout">
+        <form id="form-rede">
+
+            <fieldset>
+                <legend>Ambiente</legend>
+                <input type="radio" id="ambiente-intranet" name="ambiente" value="intranet" checked>
+                <label for="ambiente-intranet">Só intranet</label>
+                <input type="radio" id="ambiente-internet" name="ambiente" value="internet">
+                <label for="ambiente-internet">Com internet</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Organização</legend>
+                <input type="radio" id="organizacao-unica" name="organizacao" value="unica" checked>
+                <label for="organizacao-unica">Rede única</label>
+                <input type="radio" id="organizacao-separadas" name="organizacao" value="separadas">
+                <label for="organizacao-separadas">Redes separadas</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Comunicação entre redes</legend>
+                <input type="radio" id="comunicacao-permitir" name="comunicacao" value="permitir" checked>
+                <label for="comunicacao-permitir">Permitir tráfego</label>
+                <input type="radio" id="comunicacao-isoladas" name="comunicacao" value="isoladas">
+                <label for="comunicacao-isoladas">Manter isoladas</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Equipamento de acesso</legend>
+                <input type="radio" id="equipamento-switch" name="equipamento" value="switch" checked>
+                <label for="equipamento-switch">Switch</label>
+                <input type="radio" id="equipamento-hub" name="equipamento" value="hub">
+                <label for="equipamento-hub">Hub</label>
+                <input type="radio" id="equipamento-roteador" name="equipamento" value="roteador">
+                <label for="equipamento-roteador">Roteador</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Rede</legend>
+                <label for="nome-rede">Nome da rede</label>
+                <input type="text" id="nome-rede" name="nome-rede" value="Desenvolvimento">
+                <label for="computadores">Computadores</label>
+                <input type="number" id="computadores" name="computadores" min="1" max="128" value="8">
+            </fieldset>
+
+
+            <label for="bloco">Bloco IPv4</label>
+            <input type="text" id="bloco" name="bloco" placeholder="192.168.10.0/24">
+
+            <button type="submit">Gerar topologia</button>
+
+
+
+        </form>
+
+        <section id="resultados" class="resultados" aria-labelledby="titulo-resultados">
+            <h2 id="titulo-resultados">Resultado</h2>
+
+            <section id="secao-topologia" aria-labelledby="titulo-topologia">
+                <h3 id="titulo-topologia">Topologia</h3>
+                <div id="diagrama">
+                    <p>Preencha o formulário e clique em Gerar topologia.</p>
+                </div>
+            </section>
+
+            <section id="secao-enderecos" aria-labelledby="titulo-enderecos">
+                <h3 id="titulo-enderecos">Endereços IPv4</h3>
+                <div id="tabela-enderecos"></div>
+            </section>
+
+            <section id="secao-conexao" aria-labelledby="titulo-conexao">
+                <h3 id="titulo-conexao">Teste de conexão</h3>
+                <div id="teste-conexao"></div>
+            </section>
+        </section>
+    </main>
 </body>
+
 </html>
