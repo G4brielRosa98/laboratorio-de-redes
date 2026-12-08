@@ -43,7 +43,7 @@ Inclua um roteador quando ele for escolhido como equipamento de acesso, quando h
 
 - [x] E0 — Abrir o projeto e rodar a primeira página
 - [x] E1 — Montar o formulário e a área de resultados
-- [ ] E2 — Estilizar a página para desktop e celular
+- [x] E2 — Estilizar a página para desktop e celular
 - [ ] E3 — Ler e validar o formulário com JavaScript
 - [ ] E4 — Endereçar computadores em uma rede fixa
 - [ ] E5 — Calcular sub-redes de tamanhos diferentes
@@ -147,3 +147,4 @@ Ao concluir uma etapa, o agente marca o item em **Progresso** e acrescenta uma l
 | --- | --- | --- | --- |
 | E0 | 2026-12-08 | `index.html`, `styles.css`, `app.js` criados na raiz. Revisão do código: `<link href="styles.css">` e `<script src="app.js" defer>` apontam para arquivos existentes; `meta charset` e `viewport` presentes. Teste manual relatado pelo usuário: `h1` aparece em vermelho, o `console.log` aparece no Console sem erros e a mudança no texto do `h1` aparece após recarregar. | — |
 | E1 | 2026-12-08 | `index.html`: `form#form-rede` com fieldsets/legends para ambiente, organização, comunicação e equipamento (rádios com `name` comum e opção `checked`), fieldset Rede (`nome-rede`, `computadores` com `min=1 max=128`), campo `bloco` e botão submit "Gerar topologia" dentro do form. Área `#resultados` com seções Topologia, Endereços IPv4 e Teste de conexão (feita pelo agente). Revisão: todo `label for` aponta para um `id` existente, sem ids repetidos. Teste manual relatado pelo usuário: navegação por Tab, setas trocam a opção e só uma fica marcada por grupo; o botão envia o formulário (recarga esperada até a E3). | Sugestões opcionais: acento em "Organização" na legend; indentação do bloco IPv4/botão. |
+| E2 | 2026-12-08 | `styles.css`: `.layout` em grid `1fr 2fr` com `gap`, e `@media (max-width: 700px)` com uma coluna (usuário); `box-sizing`, campos, botão e `:focus-visible` (agente). Prints com o Edge sem janela: formulário e resultados lado a lado em 1280 px; empilhados e sem transbordar num iframe de 390 px. Teste manual relatado pelo usuário: contorno amarelo de foco visível ao navegar com Tab; em 390 px, sem rolagem lateral. | — |
