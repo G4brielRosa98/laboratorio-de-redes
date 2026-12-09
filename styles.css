@@ -93,3 +93,32 @@ button:hover {
     margin: 0;
     padding-left: 1.2rem;
 }
+
+/* ===== Tabela de endereços (agente, E4) ===== */
+
+/* Permite que a coluna de resultados encolha no grid em vez de alargar a página */
+.resultados {
+    min-width: 0;
+}
+
+/* Se a tabela for mais larga que a coluna, rola só ela, não a página */
+#tabela-enderecos {
+    overflow-x: auto;
+}
+
+#tabela-enderecos table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tabela-enderecos th,
+#tabela-enderecos td {
+    padding: 0.35rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid #d0d0d0;
+    white-space: nowrap;
+}
+
+#tabela-enderecos th {
+    background: #eef3fb;
+}
