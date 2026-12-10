@@ -122,3 +122,12 @@ button:hover {
 #tabela-enderecos th {
     background: #eef3fb;
 }
+
+/* Títulos das tabelas de resultado (agente, E6) */
+#tabela-enderecos h4 {
+    margin: 1rem 0 0.4rem;
+}
+
+[hidden] {
+    display: none !important;
+}

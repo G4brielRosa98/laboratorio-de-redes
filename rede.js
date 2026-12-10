@@ -163,8 +163,19 @@ function alocarSubRedes(blocoTexto, redes, temRoteador) {
     return { ok: true, subRedes };
 }
 
+// ===== Presença do roteador (agente, E6) =====
+// Há roteador quando: ele é o equipamento escolhido, OU há acesso à internet,
+// OU existem duas ou mais redes que precisam se comunicar.
+// cenario: { ambiente, equipamento, comunicacao, redes: [...] }
+function precisaDeRoteador(cenario) {
+    const escolhido = cenario.equipamento === "roteador";
+    const temInternet = cenario.ambiente === "internet";
+    const redesConversam = cenario.redes.length >= 2 && cenario.comunicacao === "permitir";
+    return escolhido || temInternet || redesConversam;
+}
+
 // Exporta para testes no Node; mantenha no fim do arquivo
 
 if (typeof module !== "undefined") {
-    module.exports = { ipParaNumero, numeroParaIp, validarCidr, calcularTamanhoSubRede, detalharSubRede, alocarSubRedes };
+    module.exports = { ipParaNumero, numeroParaIp, validarCidr, calcularTamanhoSubRede, detalharSubRede, alocarSubRedes, precisaDeRoteador };
 }

@@ -1,23 +1,97 @@
 console.log("0 de carregamento");
 
-function enderecarRede(quantidade, temRoteador) {
-    let gateway = null;
-    let primeiro = 1;
-
-    if (temRoteador) {
-        gateway = "192.168.10.1";
-        primeiro = 2;
-    }
-
-    const computadores = [];
-    for (let i = 0; i < quantidade; i++) {
-        computadores.push({ nome: `PC${i + 1}`, ip: `192.168.10.${primeiro + i}` });
-    }
-    return { gateway, computadores };
-}
-
 const form = document.querySelector("#form-rede");
 const resumo = document.querySelector("#resumo");
+let redes = [{ nome: "Desenvolvimento", computadores: "8" }];
+const listaRedes = document.querySelector("#lista-redes");
+const botaoAdicionar = document.querySelector("#adicionar-rede");
+const grupoComunicacao = document.querySelector("#grupo-comunicacao");
+
+function organizacaoEscolhida() {
+    return document.querySelector('input[name="organizacao"]:checked').value;
+}
+
+function lerRedesDaTela() {
+    redes = redes.map(function (rede, i) {
+        return {
+            nome: document.querySelector(`#nome-rede-${i}`).value,
+            computadores: document.querySelector(`#computadores-${i}`).value
+        };
+    });
+}
+
+function desenharRedes() {
+    listaRedes.replaceChildren();
+    const separadas = organizacaoEscolhida() === "separadas";
+
+    redes.forEach(function (rede, i) {
+        const grupo = document.createElement("fieldset");
+
+        const titulo = document.createElement("legend");
+        titulo.textContent = `Rede ${i + 1}`;
+
+        const rotuloNome = document.createElement("label");
+        rotuloNome.htmlFor = `nome-rede-${i}`;
+        rotuloNome.textContent = "Nome da rede";
+        const campoNome = document.createElement("input");
+        campoNome.type = "text";
+        campoNome.id = `nome-rede-${i}`;
+        campoNome.value = rede.nome;
+
+        const rotuloPcs = document.createElement("label");
+        rotuloPcs.htmlFor = `computadores-${i}`;
+        rotuloPcs.textContent = "Computadores";
+        const campoPcs = document.createElement("input");
+        campoPcs.type = "number";
+        campoPcs.id = `computadores-${i}`;
+        campoPcs.min = "1";
+        campoPcs.max = "128";
+        campoPcs.value = rede.computadores;
+
+        grupo.append(titulo, rotuloNome, campoNome, rotuloPcs, campoPcs);
+
+        if (separadas && redes.length > 2) {
+            const remover = document.createElement("button");
+            remover.type = "button";
+            remover.textContent = "Remover";
+            remover.addEventListener("click", function () {
+                lerRedesDaTela();
+                redes.splice(i, 1);
+                desenharRedes();
+            });
+            grupo.append(remover);
+        }
+
+        listaRedes.append(grupo);
+    });
+
+    botaoAdicionar.hidden = !separadas || redes.length >= 4;
+    grupoComunicacao.hidden = !separadas;
+}
+
+botaoAdicionar.addEventListener("click", function () {
+    lerRedesDaTela();
+    if (redes.length < 4) {
+        redes.push({ nome: "", computadores: "" });
+    }
+    desenharRedes();
+});
+
+document.querySelectorAll('input[name="organizacao"]').forEach(function (opcao) {
+    opcao.addEventListener("change", function () {
+        lerRedesDaTela();
+        if (organizacaoEscolhida() === "unica") {
+            redes = redes.slice(0, 1);
+        } else {
+            while (redes.length < 2) {
+                redes.push({ nome: "", computadores: "" });
+            }
+        }
+        desenharRedes();
+    });
+});
+
+desenharRedes();
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -25,38 +99,58 @@ form.addEventListener("submit", function (event) {
     const organizacao = document.querySelector('input[name="organizacao"]:checked').value;
     const comunicacao = document.querySelector('input[name="comunicacao"]:checked').value;
     const equipamento = document.querySelector('input[name="equipamento"]:checked').value;
+    const bloco = document.querySelector("#bloco").value.trim() || "192.168.10.0/24";
 
-    const nome = document.querySelector("#nome-rede").value.trim();
-    const textoComputadores = document.querySelector("#computadores").value;
-    const bloco = document.querySelector("#bloco").value.trim();
+    lerRedesDaTela();
+
     const erros = [];
+    const vistos = new Set();
 
-    if (nome === "") {
-        erros.push("Digite o nome da rede.");
-    }
+    redes.forEach(function (rede, i) {
+        const rotulo = `Rede ${i + 1}`;
+        const nome = rede.nome.trim();
+        const texto = String(rede.computadores).trim();
+        const numero = Number(texto);
 
-    const computadores = Number(textoComputadores);
+        if (nome === "") {
+            erros.push(`${rotulo}: digite o nome da rede.`);
+        } else {
+            const chave = nome.toLowerCase();
+            if (vistos.has(chave)) {
+                erros.push(`${rotulo}: o nome "${nome}" já foi usado.`);
+            }
+            vistos.add(chave);
+        }
 
-    if (textoComputadores === "") {
-        erros.push("Digite a quantidade de computadores.");
-    } else if (!Number.isInteger(computadores)) {
-        erros.push("A quantidade precisa ser um número inteiro.");
-    } else if (computadores < 1 || computadores > 128) {
-        erros.push("A quantidade precisa ser de 1 a 128.");
-    }
+        if (texto === "") {
+            erros.push(`${rotulo}: digite a quantidade de computadores.`);
+        } else if (!Number.isInteger(numero)) {
+            erros.push(`${rotulo}: a quantidade precisa ser um número inteiro.`);
+        } else if (numero < 1 || numero > 128) {
+            erros.push(`${rotulo}: a quantidade precisa ser de 1 a 128.`);
+        }
+    });
 
     if (erros.length > 0) {
         mostrarErros(erros);
         return;
     }
 
-    limparErros();
-
     const cenario = {
         ambiente, organizacao, equipamento, comunicacao, bloco,
-        redes: [{ nome, computadores }]
+        redes: redes.map(function (rede) {
+            return { nome: rede.nome.trim(), computadores: Number(rede.computadores) };
+        })
     };
-    console.log(cenario);
+    const temRoteador = precisaDeRoteador(cenario);
+    const resultado = alocarSubRedes(bloco, cenario.redes, temRoteador);
+
+    if (!resultado.ok) {
+        mostrarErros([resultado.erro]);
+        return;
+    }
+
+    limparErros();
 
     resumo.replaceChildren();
     const lista = document.createElement("ul");
@@ -65,9 +159,12 @@ form.addEventListener("submit", function (event) {
         "Organização: " + organizacao,
         "Comunicação: " + comunicacao,
         "Equipamento: " + equipamento,
-        "Bloco: " + (bloco || "não informado"),
-        "Rede: " + nome + " com " + computadores + " computadores"
+        "Roteador: " + (temRoteador ? "sim" : "não"),
+        "Bloco: " + bloco
     ];
+    for (const rede of cenario.redes) {
+        itens.push("Rede " + rede.nome + ": " + rede.computadores + " computadores");
+    }
     for (const texto of itens) {
         const item = document.createElement("li");
         item.textContent = texto;
@@ -75,14 +172,10 @@ form.addEventListener("submit", function (event) {
     }
     resumo.append(lista);
 
-    // E4 (agente): regra provisória de roteador; a regra completa vem na E6
-    const temRoteador = equipamento === "roteador" || ambiente === "internet";
-    const enderecamento = enderecarRede(computadores, temRoteador);
-    mostrarTabelaEnderecos(nome, enderecamento);
+    mostrarSubRedes(resultado.subRedes);
 });
 
-// ===== Tabela de endereços (agente, E4) =====
-// Recebe o nome da rede e o objeto devolvido por enderecarRede
+// ===== Área de endereços e células de tabela (agente, E4) =====
 
 const areaTabela = document.querySelector("#tabela-enderecos");
 
@@ -92,28 +185,62 @@ function criarCelula(tag, texto) {
     return celula;
 }
 
-function mostrarTabelaEnderecos(nomeRede, enderecamento) {
+// ===== Resultado de várias redes (agente, E6) =====
+// Recebe o array subRedes devolvido por alocarSubRedes (quando ok é true)
+// e substitui o conteúdo de #tabela-enderecos por:
+//   1. uma tabela de detalhes por rede (endereço, máscara, gateway, broadcast)
+//   2. uma tabela com um IP por computador
+
+function criarTabela(titulos, linhas) {
     const tabela = document.createElement("table");
 
     const cabecalho = document.createElement("tr");
-    for (const titulo of ["Computador", "Rede", "IPv4", "Gateway"]) {
+    for (const titulo of titulos) {
         cabecalho.append(criarCelula("th", titulo));
     }
     tabela.createTHead().append(cabecalho);
 
     const corpo = tabela.createTBody();
-    for (const pc of enderecamento.computadores) {
+    for (const valores of linhas) {
         const linha = document.createElement("tr");
-        linha.append(
-            criarCelula("td", pc.nome),
-            criarCelula("td", nomeRede),
-            criarCelula("td", pc.ip),
-            criarCelula("td", enderecamento.gateway ?? "—") // ?? usa "—" quando gateway é null
-        );
+        for (const valor of valores) {
+            linha.append(criarCelula("td", valor));
+        }
         corpo.append(linha);
     }
+    return tabela;
+}
 
-    areaTabela.replaceChildren(tabela); // troca a tabela antiga pela nova
+function criarTitulo(texto) {
+    const titulo = document.createElement("h4");
+    titulo.textContent = texto;
+    return titulo;
+}
+
+function mostrarSubRedes(subRedes) {
+    const linhasDetalhes = subRedes.map(function (sub) {
+        return [
+            sub.nome,
+            `${sub.endereco}/${sub.prefixo}`,
+            sub.mascara,
+            sub.gateway ?? "—",
+            sub.broadcast
+        ];
+    });
+
+    const linhasComputadores = [];
+    for (const sub of subRedes) {
+        sub.ips.forEach(function (ip, i) {
+            linhasComputadores.push([`PC${i + 1}`, sub.nome, `${ip}/${sub.prefixo}`, sub.gateway ?? "—"]);
+        });
+    }
+
+    areaTabela.replaceChildren(
+        criarTitulo("Redes"),
+        criarTabela(["Rede", "Endereço", "Máscara", "Gateway", "Broadcast"], linhasDetalhes),
+        criarTitulo("Computadores"),
+        criarTabela(["Computador", "Rede", "IPv4", "Gateway"], linhasComputadores)
+    );
 }
 
 // ===== Mensagens de erro (agente, E3) =====
