@@ -174,8 +174,63 @@ function precisaDeRoteador(cenario) {
     return escolhido || temInternet || redesConversam;
 }
 
+function nomeDoEquipamento(cenario, nomeDaRede) {
+    if (cenario.equipamento === "hub") {
+        return "Hub (" + nomeDaRede + ")";
+    }
+    if (cenario.equipamento === "roteador") {
+        return "Portas LAN do roteador (" + nomeDaRede + ")";
+    }
+    return "Switch (" + nomeDaRede + ")";
+}
+
+function simularConexao(origem, destino, cenario) {
+    const pcOrigem = origem.nome + " (" + origem.ip + ")";
+    const local = nomeDoEquipamento(cenario, origem.rede);
+    const temRoteador = precisaDeRoteador(cenario);
+
+    // 1. mesmo PC
+    if (!destino.internet && destino.ip === origem.ip) {
+        return { permitido: true, motivo: "Mesmo PC: a comunicação é local, no próprio dispositivo.", caminho: [pcOrigem] };
+    }
+
+    // 2. internet, mas só intranet
+    if (destino.internet && cenario.ambiente !== "internet") {
+        return { permitido: false, motivo: "Só intranet: não há saída para a internet.", caminho: [pcOrigem, local] };
+    }
+
+    // 3. internet liberada
+    if (destino.internet) {
+        return { permitido: true, motivo: "O roteador encaminha o tráfego para a internet.", caminho: [pcOrigem, local, "Roteador", "Internet"] };
+    }
+
+    const pcDestino = destino.nome + " (" + destino.ip + ")";
+
+    // 4. mesma rede
+    if (destino.rede === origem.rede) {
+        let motivo = "Mesma rede: o switch entrega o quadro direto ao destino.";
+        if (cenario.equipamento === "hub") {
+            motivo = "Mesma rede: o hub repete o sinal para todas as portas, e o destino recebe.";
+        }
+        return { permitido: true, motivo, caminho: [pcOrigem, local, pcDestino] };
+    }
+
+    // 5. redes diferentes sem roteador
+    if (!temRoteador) {
+        return { permitido: false, motivo: "Redes diferentes sem roteador: os segmentos estão fisicamente separados.", caminho: [pcOrigem, local] };
+    }
+
+    // 6. firewall
+    if (cenario.comunicacao === "isoladas") {
+        return { permitido: false, motivo: "Bloqueado pelo firewall do roteador: as redes estão isoladas.", caminho: [pcOrigem, local, "Roteador"] };
+    }
+
+    // 7. roteador liga as redes
+    return { permitido: true, motivo: "O roteador encaminha o tráfego entre as redes.", caminho: [pcOrigem, local, "Roteador", nomeDoEquipamento(cenario, destino.rede), pcDestino] };
+}
+
 // Exporta para testes no Node; mantenha no fim do arquivo
 
 if (typeof module !== "undefined") {
-    module.exports = { ipParaNumero, numeroParaIp, validarCidr, calcularTamanhoSubRede, detalharSubRede, alocarSubRedes, precisaDeRoteador };
+    module.exports = { ipParaNumero, numeroParaIp, validarCidr, calcularTamanhoSubRede, detalharSubRede, alocarSubRedes, precisaDeRoteador, simularConexao }; 
 }

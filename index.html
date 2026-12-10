@@ -89,7 +89,23 @@
 
             <section id="secao-conexao" aria-labelledby="titulo-conexao">
                 <h3 id="titulo-conexao">Teste de conexão</h3>
-                <div id="teste-conexao"></div>
+                <div id="teste-conexao">
+                    <p id="conexao-vazia">Gere uma topologia para testar a conexão.</p>
+
+                    <div id="controles-conexao" class="controles-conexao" hidden>
+                        <div>
+                            <label for="origem">Origem</label>
+                            <select id="origem"></select>
+                        </div>
+                        <div>
+                            <label for="destino">Destino</label>
+                            <select id="destino"></select>
+                        </div>
+                        <button type="button" id="simular">Simular conexão</button>
+                    </div>
+
+                    <div id="resultado-conexao" aria-live="polite"></div>
+                </div>
             </section>
         </section>
     </main>

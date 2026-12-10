@@ -174,6 +174,7 @@ form.addEventListener("submit", function (event) {
 
     mostrarSubRedes(resultado.subRedes);
     desenharTopologia(cenario, resultado.subRedes, temRoteador);
+    prepararSimulacao(cenario, resultado.subRedes); // E8 (agente)
 });
 
 // ===== Área de endereços e células de tabela (agente, E4) =====
@@ -326,6 +327,90 @@ function desenharTopologia(cenario, subRedes, temRoteador) {
     topologia.append(segmentos);
     document.querySelector("#diagrama").replaceChildren(topologia);
 }
+
+// ===== Teste de conexão (agente, E8) =====
+// Preenche os seletores com os PCs do último cenário válido e chama simularConexao (rede.js).
+
+const seletorOrigem = document.querySelector("#origem");
+const seletorDestino = document.querySelector("#destino");
+const resultadoConexao = document.querySelector("#resultado-conexao");
+
+let cenarioDaSimulacao = null;
+let pcsDaSimulacao = [];   // posição no array = value da <option>
+
+function criarOpcao(valor, texto) {
+    const opcao = document.createElement("option");
+    opcao.value = valor;
+    opcao.textContent = texto;
+    return opcao;
+}
+
+function preencherSeletor(seletor, incluirInternet) {
+    seletor.replaceChildren();
+    for (const nomeRede of new Set(pcsDaSimulacao.map(pc => pc.rede))) {
+        const grupo = document.createElement("optgroup"); // agrupa as opções por rede
+        grupo.label = nomeRede;
+        pcsDaSimulacao.forEach(function (pc, i) {
+            if (pc.rede === nomeRede) {
+                grupo.append(criarOpcao(String(i), `${pc.nome} (${pc.ip})`));
+            }
+        });
+        seletor.append(grupo);
+    }
+    if (incluirInternet) {
+        seletor.append(criarOpcao("internet", "Internet"));
+    }
+}
+
+function prepararSimulacao(cenario, subRedes) {
+    cenarioDaSimulacao = cenario;
+    pcsDaSimulacao = [];
+    for (const sub of subRedes) {
+        sub.ips.forEach(function (ip, i) {
+            pcsDaSimulacao.push({ nome: `PC${i + 1}`, rede: sub.nome, ip });
+        });
+    }
+
+    preencherSeletor(seletorOrigem, false);
+    preencherSeletor(seletorDestino, true);
+    if (pcsDaSimulacao.length > 1) {
+        seletorDestino.value = "1"; // sugere um destino diferente da origem
+    }
+
+    resultadoConexao.replaceChildren(); // o resultado antigo era de outro cenário
+    document.querySelector("#conexao-vazia").hidden = true;
+    document.querySelector("#controles-conexao").hidden = false;
+}
+
+function mostrarResultadoConexao(resultado) {
+    const caixa = document.createElement("div");
+    caixa.classList.add("resultado-conexao", resultado.permitido ? "permitido" : "bloqueado");
+
+    const titulo = document.createElement("strong");
+    titulo.textContent = resultado.permitido ? "✔ Conexão permitida" : "✖ Conexão bloqueada";
+
+    const motivo = document.createElement("p");
+    motivo.textContent = resultado.motivo;
+
+    const caminho = document.createElement("ol");
+    caminho.classList.add("caminho");
+    for (const etapa of resultado.caminho) {
+        const item = document.createElement("li");
+        item.textContent = etapa;
+        caminho.append(item);
+    }
+
+    caixa.append(titulo, motivo, caminho);
+    resultadoConexao.replaceChildren(caixa);
+}
+
+document.querySelector("#simular").addEventListener("click", function () {
+    const origem = pcsDaSimulacao[Number(seletorOrigem.value)];
+    const destino = seletorDestino.value === "internet"
+        ? { internet: true }
+        : pcsDaSimulacao[Number(seletorDestino.value)];
+    mostrarResultadoConexao(simularConexao(origem, destino, cenarioDaSimulacao));
+});
 
 // ===== Mensagens de erro (agente, E3) =====
 // Uso: mostrarErros(["Mensagem 1", "Mensagem 2"]) ou limparErros()
