@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laboratório de redes (visual novo)</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="visual-novo.css">
+    <script src="rede.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topo">
+        <h1>Laboratório de redes do Gabriel</h1>
+        <p>Monte uma rede, veja os IPs, o desenho e teste a conexão. <a href="index.html">Ver a versão original</a></p>
+    </header>
+
+    <main class="layout">
+        <form id="form-rede" novalidate>
+
+            <fieldset>
+                <legend>Ambiente</legend>
+                <input type="radio" id="ambiente-intranet" name="ambiente" value="intranet" checked>
+                <label for="ambiente-intranet">Só intranet</label>
+                <input type="radio" id="ambiente-internet" name="ambiente" value="internet">
+                <label for="ambiente-internet">Com internet</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Organização</legend>
+                <input type="radio" id="organizacao-unica" name="organizacao" value="unica" checked>
+                <label for="organizacao-unica">Rede única</label>
+                <input type="radio" id="organizacao-separadas" name="organizacao" value="separadas">
+                <label for="organizacao-separadas">Redes separadas</label>
+            </fieldset>
+
+            <fieldset id="grupo-comunicacao">
+                <legend>Comunicação entre redes</legend>
+                <input type="radio" id="comunicacao-permitir" name="comunicacao" value="permitir" checked>
+                <label for="comunicacao-permitir">Permitir tráfego</label>
+                <input type="radio" id="comunicacao-isoladas" name="comunicacao" value="isoladas">
+                <label for="comunicacao-isoladas">Manter isoladas</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Equipamento de acesso</legend>
+                <input type="radio" id="equipamento-switch" name="equipamento" value="switch" checked>
+                <label for="equipamento-switch">Switch</label>
+                <input type="radio" id="equipamento-hub" name="equipamento" value="hub">
+                <label for="equipamento-hub">Hub</label>
+                <input type="radio" id="equipamento-roteador" name="equipamento" value="roteador">
+                <label for="equipamento-roteador">Roteador</label>
+            </fieldset>
+
+            <div id="lista-redes"></div>
+            <button type="button" id="adicionar-rede">Adicionar rede</button>
+
+
+            <label for="bloco">Bloco IPv4</label>
+            <input type="text" id="bloco" name="bloco" placeholder="192.168.10.0/24">
+            <small class="dica">Vazio: usa 192.168.10.0/24</small>
+
+            <div id="mensagens" class="mensagens" role="alert" hidden></div>
+
+            <button type="button" id="carregar-exemplo">Carregar exemplo</button>
+            <button type="submit">Gerar topologia</button>
+
+
+
+        </form>
+
+        <section id="resultados" class="resultados" aria-labelledby="titulo-resultados">
+            <h2 id="titulo-resultados">Resultado</h2>
+
+            <section id="secao-resumo" aria-labelledby="titulo-resumo">
+                <h3 id="titulo-resumo">Resumo do cenário</h3>
+                <div id="resumo">
+                    <p>Nenhum cenário gerado ainda.</p>
+                </div>
+            </section>
+            <section id="secao-topologia" aria-labelledby="titulo-topologia">
+                <h3 id="titulo-topologia">Topologia</h3>
+                <div id="diagrama">
+                    <p>Preencha o formulário e clique em Gerar topologia.</p>
+                </div>
+            </section>
+
+            <section id="secao-enderecos" aria-labelledby="titulo-enderecos">
+                <h3 id="titulo-enderecos">Endereços IPv4</h3>
+                <div id="tabela-enderecos"></div>
+            </section>
+
+            <section id="secao-conexao" aria-labelledby="titulo-conexao">
+                <h3 id="titulo-conexao">Teste de conexão</h3>
+                <div id="teste-conexao">
+                    <p id="conexao-vazia">Gere uma topologia para testar a conexão.</p>
+
+                    <div id="controles-conexao" class="controles-conexao" hidden>
+                        <div>
+                            <label for="origem">Origem</label>
+                            <select id="origem"></select>
+                        </div>
+                        <div>
+                            <label for="destino">Destino</label>
+                            <select id="destino"></select>
+                        </div>
+                        <button type="button" id="simular">Simular conexão</button>
+                    </div>
+
+                    <div id="resultado-conexao" aria-live="polite"></div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        Feito por Gabriel da Rosa · <a href="https://github.com/G4brielRosa98/laboratorio-de-redes">código no GitHub</a>
+    </footer>
+</body>
+
+</html>

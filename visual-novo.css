@@ -1,0 +1,131 @@
+/* ===== Visual novo (usado só no novo.html) =====
+   Este arquivo vem DEPOIS do styles.css, então as regras daqui ganham.
+   Os cálculos e o JavaScript são os mesmos da versão original. */
+
+body {
+    padding: 0;
+    background: #f1f4f9;
+    color: #1d2433;
+}
+
+/* Cabeçalho azul no topo */
+.topo {
+    background: linear-gradient(135deg, #1e5aa8, #2f7fd8);
+    color: #fff;
+    padding: 1.5rem 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.topo h1 {
+    color: #fff;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.topo p {
+    margin: 0.3rem 0 0;
+    opacity: 0.9;
+}
+
+.topo a {
+    color: #fff;
+}
+
+/* Espaço nas laterais */
+.layout {
+    gap: 1.5rem;
+    padding: 0 1.5rem 1.5rem;
+    align-items: start;
+}
+
+/* Formulário e resultados viram cartões brancos */
+#form-rede,
+.resultados {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 10px rgba(20, 40, 80, 0.08);
+}
+
+/* Cada grupo do formulário com fundo suave */
+fieldset {
+    border: 1px solid #dde3ee;
+    border-radius: 8px;
+    background: #fafbfd;
+}
+
+legend {
+    padding: 0 0.4rem;
+    color: #1e5aa8;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    border: 1px solid #c9d2e0;
+    border-radius: 6px;
+}
+
+/* Títulos dos resultados */
+.resultados h2 {
+    margin-top: 0;
+    color: #1e5aa8;
+}
+
+.resultados section + section {
+    border-top: 1px solid #e6eaf2;
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+}
+
+/* Botões: Gerar em destaque, os outros mais discretos */
+button {
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+button[type="submit"] {
+    background: #1a9a5a;
+}
+
+button[type="submit"]:hover {
+    background: #137a47;
+}
+
+#carregar-exemplo,
+#adicionar-rede {
+    color: #1e5aa8;
+    background: #e7effa;
+}
+
+#carregar-exemplo:hover,
+#adicionar-rede:hover {
+    background: #d3e2f6;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    color: #6b7385;
+    font-size: 0.9rem;
+    padding: 0 1rem 1.5rem;
+}
+
+.rodape a {
+    color: #1e5aa8;
+}
+
+/* No celular, menos espaço nas laterais */
+@media (max-width: 700px) {
+    .layout {
+        padding: 0 0.75rem 1rem;
+    }
+
+    .topo {
+        padding: 1.25rem 1rem;
+    }
+
+    .topo h1 {
+        font-size: 1.4rem;
+    }
+}
