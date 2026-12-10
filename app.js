@@ -179,6 +179,11 @@ form.addEventListener("submit", function (event) {
         "Roteador: " + (temRoteador ? "sim" : "não"),
         "Bloco: " + bloco
     ];
+
+    if (cenario.redes.length === 1) {
+        itens.splice(2, 1);
+    }
+
     for (const rede of cenario.redes) {
         itens.push("Rede " + rede.nome + ": " + rede.computadores + " computadores");
     }
