@@ -131,3 +131,150 @@ button:hover {
 [hidden] {
     display: none !important;
 }
+/* ===== Topologia (agente, E7) =====
+   Estrutura esperada (criada pelo seu JavaScript dentro de #diagrama):
+
+   <div class="topologia">
+     <div class="no no-internet">Internet</div>            (só com internet)
+     <div class="linha-v"></div>
+     <div class="no no-roteador">Roteador ...</div>          (só com roteador)
+     <div class="linha-v"></div>
+     <ul class="segmentos">                                  (+ classe "isolados" quando NÃO há roteador)
+       <li class="segmento">
+         <div class="no no-switch">Switch<span class="detalhe">Desenvolvimento</span></div>
+         <div class="linha-h"></div>
+         <ul class="pcs">
+           <li class="no no-pc">PC1<span class="detalhe">192.168.10.2</span></li>
+           <li class="no no-mais">+6 PCs</li>
+         </ul>
+       </li>
+     </ul>
+   </div>
+
+   Classes de equipamento: no-switch, no-hub, no-lan (porta LAN do roteador).
+   <span class="detalhe"> = texto menor em linha própria (IP, nome da rede).
+   <span class="aviso">   = destaque em vermelho (ex.: "firewall: redes isoladas").
+*/
+
+#diagrama {
+    overflow-x: auto; /* topologias largas rolam só aqui dentro */
+}
+
+.topologia {
+    --linha: #5a6b80;
+    --recuo: 1.5rem;            /* onde passa a linha vertical principal */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+}
+
+/* Nó: qualquer equipamento ou computador */
+.no {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+    text-align: center;
+    white-space: nowrap;
+    background: #fff;
+    border: 2px solid var(--linha);
+    border-radius: 6px;
+}
+
+.no .detalhe {
+    display: block;
+    font-size: 0.8em;
+    color: #444;
+}
+
+.no .aviso {
+    display: block;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #a12020;
+}
+
+.no-internet { background: #e8f1ff; border-style: dashed; border-radius: 999px; }
+.no-roteador { background: #fff4d6; border-color: #b8860b; }
+.no-switch   { background: #e6f6ec; border-color: #2e8b57; }
+.no-hub      { background: #f3e9fb; border-color: #7b4fa0; }
+.no-lan      { background: #fff4d6; border-color: #b8860b; border-style: dashed; }
+.no-pc       { background: #f7f7f7; }
+.no-mais     { background: transparent; border-style: dotted; color: #444; }
+
+/* Ligação vertical entre dois nós (ex.: internet -> roteador) */
+.linha-v {
+    height: 1.25rem;
+    margin-left: var(--recuo);
+    border-left: 2px solid var(--linha);
+}
+
+/* Ligação horizontal curta (ex.: switch -> PCs) */
+.linha-h {
+    width: 1rem;
+    border-top: 2px solid var(--linha);
+}
+
+/* Segmentos: um por rede, pendurados na linha vertical do roteador */
+.segmentos {
+    list-style: none;
+    margin: 0 0 0 var(--recuo);
+    padding: 0;
+}
+
+.segmento {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.4rem 0 0.4rem 1.25rem;
+}
+
+/* "Cotovelo": desce do topo até o meio do segmento e vira para a direita */
+.segmento::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.25rem;
+    height: 50%;
+    border-left: 2px solid var(--linha);
+    border-bottom: 2px solid var(--linha);
+}
+
+/* Continua a linha vertical até o próximo segmento (menos no último) */
+.segmento:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    bottom: 0;
+    border-left: 2px solid var(--linha);
+}
+
+/* Sem roteador: segmentos fisicamente separados, sem linha entre eles */
+.segmentos.isolados {
+    margin-left: 0;
+}
+
+.segmentos.isolados .segmento {
+    margin-bottom: 0.6rem;
+    padding: 0.6rem;
+    border: 2px dashed #b0b0b0;
+    border-radius: 8px;
+}
+
+.segmentos.isolados .segmento::before,
+.segmentos.isolados .segmento::after {
+    display: none;
+}
+
+/* PCs de um segmento: ligados ao equipamento por um "barramento" à esquerda */
+.pcs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.2rem 0 0.2rem 0.6rem;
+    border-left: 2px solid var(--linha);
+}

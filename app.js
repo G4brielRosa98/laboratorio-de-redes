@@ -173,6 +173,7 @@ form.addEventListener("submit", function (event) {
     resumo.append(lista);
 
     mostrarSubRedes(resultado.subRedes);
+    desenharTopologia(cenario, resultado.subRedes, temRoteador);
 });
 
 // ===== Área de endereços e células de tabela (agente, E4) =====
@@ -241,6 +242,89 @@ function mostrarSubRedes(subRedes) {
         criarTitulo("Computadores"),
         criarTabela(["Computador", "Rede", "IPv4", "Gateway"], linhasComputadores)
     );
+}
+
+function criarNo(classe, titulo, detalhes) {
+    const no = document.createElement("div");
+    no.classList.add("no", classe);
+    no.textContent = titulo;
+    for (const texto of detalhes) {
+        const detalhe = document.createElement("span");
+        detalhe.classList.add("detalhe");
+        detalhe.textContent = texto;
+        no.append(detalhe);
+    }
+    return no;
+}
+
+function criarLinha(classe) {
+    const linha = document.createElement("div");
+    linha.classList.add(classe);
+    return linha;
+}
+
+function desenharTopologia(cenario, subRedes, temRoteador) {
+    const topologia = document.createElement("div");
+    topologia.classList.add("topologia");
+
+    if (cenario.ambiente === "internet") {
+        topologia.append(criarNo("no-internet", "Internet", []), criarLinha("linha-v"));
+    }
+
+    if (temRoteador) {
+        const interfaces = subRedes.map(function (sub) {
+            return sub.nome + ": " + sub.gateway;
+        });
+        const roteador = criarNo("no-roteador", "Roteador", interfaces);
+        if (cenario.comunicacao === "isoladas" && subRedes.length > 1) {
+            const aviso = document.createElement("span");
+            aviso.classList.add("aviso");
+            aviso.textContent = "firewall: redes isoladas";
+            roteador.append(aviso);
+        }
+        topologia.append(roteador, criarLinha("linha-v"));
+    }
+
+    const segmentos = document.createElement("ul");
+    segmentos.classList.add("segmentos");
+    if (!temRoteador) {
+        segmentos.classList.add("isolados");
+    }
+
+    for (const sub of subRedes) {
+        const segmento = document.createElement("li");
+        segmento.classList.add("segmento");
+
+        const endereco = sub.endereco + "/" + sub.prefixo;
+        let equipamento;
+        if (cenario.equipamento === "hub") {
+            equipamento = criarNo("no-hub", "Hub", [sub.nome, endereco]);
+        } else if (cenario.equipamento === "roteador") {
+            equipamento = criarNo("no-lan", "Portas LAN", ["switch integrado", sub.nome, endereco]);
+        } else {
+            equipamento = criarNo("no-switch", "Switch", [sub.nome, endereco]);
+        }
+
+        const pcs = document.createElement("ul");
+        pcs.classList.add("pcs");
+        sub.ips.slice(0, 2).forEach(function (ip, i) {
+            const item = document.createElement("li");
+            item.append(criarNo("no-pc", "PC" + (i + 1), [ip]));
+            pcs.append(item);
+        });
+        const sobram = sub.ips.length - 2;
+        if (sobram > 0) {
+            const item = document.createElement("li");
+            item.append(criarNo("no-mais", "+" + sobram + (sobram === 1 ? " PC" : " PCs"), []));
+            pcs.append(item);
+        }
+
+        segmento.append(equipamento, criarLinha("linha-h"), pcs);
+        segmentos.append(segmento);
+    }
+
+    topologia.append(segmentos);
+    document.querySelector("#diagrama").replaceChildren(topologia);
 }
 
 // ===== Mensagens de erro (agente, E3) =====
