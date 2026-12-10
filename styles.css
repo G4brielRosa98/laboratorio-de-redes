@@ -1,4 +1,4 @@
-h1{
+h1 {
     color: #1e5aa8;
 }
 
@@ -43,7 +43,7 @@ input[type="number"] {
 }
 
 /* Espaço entre uma opção de rádio e a próxima */
-input[type="radio"] + label {
+input[type="radio"]+label {
     margin-right: 1rem;
 }
 
@@ -68,7 +68,7 @@ button:hover {
     outline-offset: 2px;
 }
 
-.layout{
+.layout {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 1rem;
@@ -79,6 +79,7 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+
 /* ===== Área de mensagens de erro (agente, E3) ===== */
 .mensagens {
     margin: 0 0 1rem;
@@ -131,6 +132,7 @@ button:hover {
 [hidden] {
     display: none !important;
 }
+
 /* ===== Topologia (agente, E7) =====
    Estrutura esperada (criada pelo seu JavaScript dentro de #diagrama):
 
@@ -157,12 +159,14 @@ button:hover {
 */
 
 #diagrama {
-    overflow-x: auto; /* topologias largas rolam só aqui dentro */
+    overflow-x: auto;
+    /* topologias largas rolam só aqui dentro */
 }
 
 .topologia {
     --linha: #5a6b80;
-    --recuo: 1.5rem;            /* onde passa a linha vertical principal */
+    --recuo: 1.5rem;
+    /* onde passa a linha vertical principal */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -194,13 +198,42 @@ button:hover {
     color: #a12020;
 }
 
-.no-internet { background: #e8f1ff; border-style: dashed; border-radius: 999px; }
-.no-roteador { background: #fff4d6; border-color: #b8860b; }
-.no-switch   { background: #e6f6ec; border-color: #2e8b57; }
-.no-hub      { background: #f3e9fb; border-color: #7b4fa0; }
-.no-lan      { background: #fff4d6; border-color: #b8860b; border-style: dashed; }
-.no-pc       { background: #f7f7f7; }
-.no-mais     { background: transparent; border-style: dotted; color: #444; }
+.no-internet {
+    background: #e8f1ff;
+    border-style: dashed;
+    border-radius: 999px;
+}
+
+.no-roteador {
+    background: #fff4d6;
+    border-color: #b8860b;
+}
+
+.no-switch {
+    background: #e6f6ec;
+    border-color: #2e8b57;
+}
+
+.no-hub {
+    background: #f3e9fb;
+    border-color: #7b4fa0;
+}
+
+.no-lan {
+    background: #fff4d6;
+    border-color: #b8860b;
+    border-style: dashed;
+}
+
+.no-pc {
+    background: #f7f7f7;
+}
+
+.no-mais {
+    background: transparent;
+    border-style: dotted;
+    color: #444;
+}
 
 /* Ligação vertical entre dois nós (ex.: internet -> roteador) */
 .linha-v {
@@ -309,8 +342,17 @@ button:hover {
     margin: 0.3rem 0;
 }
 
-.resultado-conexao.permitido { background: #e9f7ee; border-color: #2e8b57; color: #1d5a38; }
-.resultado-conexao.bloqueado { background: #fdecec; border-color: #d9534f; color: #8a1c1c; }
+.resultado-conexao.permitido {
+    background: #e9f7ee;
+    border-color: #2e8b57;
+    color: #1d5a38;
+}
+
+.resultado-conexao.bloqueado {
+    background: #fdecec;
+    border-color: #d9534f;
+    color: #8a1c1c;
+}
 
 /* Caminho em linha: etapa → etapa → etapa */
 .caminho {
@@ -322,6 +364,16 @@ button:hover {
     list-style: none;
 }
 
-.caminho li + li::before {
+.caminho li+li::before {
     content: "→ ";
+}
+
+#adicionar-rede {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+small {
+    display: block;
+    margin-bottom: 1rem;
 }

@@ -92,6 +92,23 @@ document.querySelectorAll('input[name="organizacao"]').forEach(function (opcao) 
 });
 
 desenharRedes();
+
+document.querySelector("#carregar-exemplo").addEventListener("click", function () {
+    document.querySelector("#ambiente-internet").checked = true;
+    document.querySelector("#organizacao-separadas").checked = true;
+    document.querySelector("#comunicacao-isoladas").checked = true;
+    document.querySelector("#equipamento-switch").checked = true;
+
+    redes = [
+        { nome: "Desenvolvimento", computadores: "8" },
+        { nome: "Visitantes", computadores: "4" }
+    ];
+    desenharRedes();
+
+    document.querySelector("#bloco").value = "192.168.10.0/24";
+    limparErros();
+});
+
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
