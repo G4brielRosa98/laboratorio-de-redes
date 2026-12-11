@@ -37,3 +37,9 @@ O enlace passa se a ONU receber mais que −27 dBm.
 - `docs/`: guia do laboratório, com as etapas e o registro de validação.
 - `fibra.html`: página da calculadora de potência óptica.
 - `fibra.js`: lê o formulário da calculadora e mostra o resultado. O cálculo fica no `rede.js`.
+
+## Versão dos arquivos (cache do navegador)
+
+As páginas carregam o CSS e o JavaScript com um número de versão no fim do nome, por exemplo `rede.js?v=10` e `styles.css?v=10`. Esse número faz o navegador baixar o arquivo de novo, em vez de usar uma cópia antiga guardada no cache. Sem ele, o GitHub Pages pode continuar mostrando a versão anterior de um arquivo já atualizado.
+
+**Quando mudar um arquivo `.js` ou `.css`, aumente esse número** (por exemplo, de `?v=10` para `?v=11`) em todas as páginas que carregam o arquivo: `index.html`, `novo.html` e `fibra.html`. Para não se perder, use o mesmo número em todos os arquivos das três páginas.
