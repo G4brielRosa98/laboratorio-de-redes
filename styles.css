@@ -377,3 +377,57 @@ button:hover {
     display: block;
     margin-bottom: 1rem;
 }
+/* ===== Calculadora de potência óptica (agente, E10) ===== */
+.premissas {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.tabela-perdas {
+    width: 100%;
+    max-width: 28rem;
+    border-collapse: collapse;
+}
+
+.tabela-perdas th,
+.tabela-perdas td {
+    padding: 0.35rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.tabela-perdas thead th {
+    background: #eef3fb;
+}
+
+/* Coluna de valores alinhada à direita, como numa planilha */
+.tabela-perdas td:last-child,
+.tabela-perdas thead th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabela-perdas tfoot th,
+.tabela-perdas tfoot td {
+    font-weight: bold;
+    border-top: 2px solid #5a6b80;
+}
+
+.potencia-onu {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* O fibra.js acrescenta a classe "ok" ou "reprovado" */
+.veredito {
+    display: inline-block;
+    margin: 0;
+    padding: 0.4rem 0.9rem;
+    font-weight: bold;
+    border: 1px solid;
+    border-radius: 6px;
+}
+
+.veredito.ok        { background: #e9f7ee; border-color: #2e8b57; color: #1d5a38; }
+.veredito.reprovado { background: #fdecec; border-color: #d9534f; color: #8a1c1c; }

@@ -20,6 +20,14 @@ Não precisa instalar nada.
 
 > Se você mudar alguma opção do formulário, clique em **Gerar topologia** de novo antes de simular. A simulação usa a última topologia gerada.
 
+## Calculadora de potência óptica
+
+Calcula a perda de um enlace de fibra (FTTH) e a potência que chega na ONU, e diz se o enlace passa.
+Abra pelo link **Calculadora de potência óptica** no topo do laboratório, ou direto pelo arquivo `fibra.html`.
+
+Valores fixos: fibra 0,35 dB/km, 4 emendas de 0,1 dB, 2 conectores de 0,5 dB e splitter 1:8 de 10,5 dB.
+O enlace passa se a ONU receber mais que −27 dBm.
+
 ## Arquivos
 
 - `index.html`: estrutura da página (formulário e áreas de resultado).
@@ -27,3 +35,5 @@ Não precisa instalar nada.
 - `rede.js`: cálculos de rede (sub-redes, máscara, gateway, broadcast e simulação), sem mexer na página.
 - `app.js`: lê o formulário, chama os cálculos e mostra os resultados na tela.
 - `docs/`: guia do laboratório, com as etapas e o registro de validação.
+- `fibra.html`: página da calculadora de potência óptica.
+- `fibra.js`: lê o formulário da calculadora e mostra o resultado. O cálculo fica no `rede.js`.

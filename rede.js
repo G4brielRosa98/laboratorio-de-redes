@@ -229,8 +229,28 @@ function simularConexao(origem, destino, cenario) {
     return { permitido: true, motivo: "O roteador encaminha o tráfego entre as redes.", caminho: [pcOrigem, local, "Roteador", nomeDoEquipamento(cenario, destino.rede), pcDestino] };
 }
 
+const PERDA_POR_KM = 0.35;
+const QUANTIDADE_EMENDAS = 4;
+const PERDA_POR_EMENDA = 0.1;
+const QUANTIDADE_CONECTORES = 2;
+const PERDA_POR_CONECTOR = 0.5;
+const PERDA_SPLITTER = 10.5;
+const LIMITE_ONU = -27;
+
+function calcularPotenciaOptica(potenciaOlt, distanciaKm) {
+    const perdaFibra = distanciaKm * PERDA_POR_KM;
+    const perdaEmendas = QUANTIDADE_EMENDAS * PERDA_POR_EMENDA;
+    const perdaConectores = QUANTIDADE_CONECTORES * PERDA_POR_CONECTOR;
+    const perdaSplitter = PERDA_SPLITTER;
+    const perdaTotal = perdaFibra + perdaEmendas + perdaConectores + perdaSplitter;
+    const potenciaOnu = potenciaOlt - perdaTotal;
+    const enlaceOk = potenciaOnu > LIMITE_ONU;
+
+    return { perdaFibra, perdaEmendas, perdaConectores, perdaSplitter, perdaTotal, potenciaOnu, enlaceOk };
+}
+
 // Exporta para testes no Node; mantenha no fim do arquivo
 
 if (typeof module !== "undefined") {
-    module.exports = { ipParaNumero, numeroParaIp, validarCidr, calcularTamanhoSubRede, detalharSubRede, alocarSubRedes, precisaDeRoteador, simularConexao }; 
+    module.exports = { ipParaNumero, numeroParaIp, validarCidr, calcularTamanhoSubRede, detalharSubRede, alocarSubRedes, precisaDeRoteador, simularConexao, calcularPotenciaOptica };
 }

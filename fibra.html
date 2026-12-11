@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora de potência óptica</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Sem app.js: ele procura elementos que só existem em index.html -->
+    <script src="rede.js" defer></script>
+    <script src="fibra.js" defer></script>
+</head>
+
+<body>
+    <h1>Calculadora de potência óptica</h1>
+    <p><a href="index.html">Voltar ao laboratório de redes</a></p>
+
+    <main class="layout">
+        <form id="form-fibra" novalidate>
+            <fieldset>
+                <legend>Enlace de fibra</legend>
+                <label for="potencia-olt">Potência da OLT (dBm)</label>
+                <input type="number" id="potencia-olt" name="potencia-olt" step="any">
+
+                <label for="distancia">Distância da fibra (km)</label>
+                <input type="number" id="distancia" name="distancia" step="any" min="0">
+            </fieldset>
+
+            <!-- Área de resultado e premissas (agente, E10) -->
+            <p class="premissas">Valores fixos do enlace: 4 emendas, 2 conectores e um splitter 1:8. O enlace passa se a ONU receber mais que −27 dBm.</p>
+
+            <div id="mensagens-fibra" class="mensagens" role="alert" hidden></div>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        <section id="resultado-fibra" aria-labelledby="titulo-resultado-fibra">
+            <h2 id="titulo-resultado-fibra">Resultado</h2>
+
+            <!-- Área de resultado (agente, E10): o fibra.js preenche os elementos com id -->
+            <p id="fibra-vazio">Informe a potência da OLT e a distância e clique em Calcular.</p>
+
+            <div id="area-resultado-fibra" aria-live="polite" hidden>
+                <table class="tabela-perdas">
+                    <thead>
+                        <tr><th>Item</th><th>Perda</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Fibra (0,35 dB/km)</td><td id="valor-fibra"></td></tr>
+                        <tr><td>Emendas (4 × 0,1 dB)</td><td id="valor-emendas"></td></tr>
+                        <tr><td>Conectores (2 × 0,5 dB)</td><td id="valor-conectores"></td></tr>
+                        <tr><td>Splitter 1:8</td><td id="valor-splitter"></td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><th>Perda total</th><td id="valor-total"></td></tr>
+                    </tfoot>
+                </table>
+
+                <p class="potencia-onu">Potência na ONU: <strong id="valor-onu"></strong></p>
+                <p id="veredito" class="veredito"></p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
